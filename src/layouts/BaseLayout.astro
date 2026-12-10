@@ -18,13 +18,15 @@ const {title} = Astro.props;
             <h1>Lemar Tokham</h1>
             <nav class="nav">
                 <a href="/">Home</a>
-                <a href="/project">Project</a>
+                <a href="/project">Projects</a>
                 <a href="/writing">Writing</a>
                 <a href="/reading">Reading</a>
             </nav>
         </div>
         <h1>{title}</h1>
-        <slot></slot>
+        <main>
+            <slot></slot>
+        </main>
         <footer class="footer">
             <p>Made by Lemar (with astro)</p>
         </footer>

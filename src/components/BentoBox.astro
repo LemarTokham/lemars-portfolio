@@ -1,0 +1,33 @@
+---
+interface Props {
+    title: string;
+    description: string;
+    image: string;
+}
+
+const {title, description, image} = Astro.props;
+---
+ <div class="bento">
+    <h2>{title}</h2>
+    <img class="image" src={image} alt={title} />
+    <p>{description}</p>
+</div>
+
+<style>
+    .bento {
+        background-color: #e0c387;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border-radius: 5px;
+    }
+    .image {
+        width: 110px;
+        aspect-ratio: 2 / 3; /* Locks standard book proportions */
+        object-fit: cover;   /* Crops cleanly instead of stretching */
+    }
+    .bento:hover {
+        background-color: #d4b06a;
+        transform: translateY(-3px);
+    }
+</style>

@@ -1,11 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BentoBox from '../components/BentoBox.astro';
 ---
 
 <BaseLayout title="Lemar Tokham">
   <div class="home">
-    <img src="/gifs/jjk-larp.gif" alt="Lemar Tokham" width="300" height="200" />
+    <img src="/gifs/jjk-larp.gif" alt="Lemar Tokham" width="300" height="200"/>
     <p>CS student in Liverpool tinkering with microcontrollers, writing essays across economics and history, aswell as the occasional tree hugging sesh everynow and then.</p>
+  </div>
+  <div class="content">
+    <BentoBox title="Recent Project" description="A button, when presse, will find my iPhone." image="/images/projects.png" />
+    <BentoBox title="Recent Essay" description="Understanding why countries remain poor" image="/images/writing.png" />
+    <BentoBox title="Recently Read" description="Greedy men with greedier pockets." image="/covers/dictatorland.jpg" />
+
   </div>
 </BaseLayout>
 
@@ -13,6 +20,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .home {
     display: flex;
     flex-direction: vertical;
+    gap: 20px;
+  }
+  .content {
+    display: flex;
+    justify-content: space-between;
     gap: 20px;
   }
 </style>
