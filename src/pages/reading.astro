@@ -9,7 +9,7 @@ import {books} from '../data/books';
     {books.map((book) => (
       <div class="book">
         <div class="book-cover">
-          <img class="cover" src={book.cover ?? `https://covers.openlibrary.org/b/isbn/${book.isbn}-M.jpg`} alt={book.title} />        </div>
+          <img loading="lazy" class="cover" src={book.cover ?? `https://covers.openlibrary.org/b/isbn/${book.isbn}-M.jpg`} alt={book.title} />        </div>
         <div class="book-info">
         <h2>{book.title}</h2>
         <p>{book.status}</p>
