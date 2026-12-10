@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {books} from '../data/books';
+---
+
+<BaseLayout title="Reading">
+  <p>Where i pretend to read.</p>
+  <div class="container">
+    {books.map((book) => (
+      <div class="book">
+        <div class="book-cover">
+          <img class="cover" src={book.cover ?? `https://covers.openlibrary.org/b/isbn/${book.isbn}-M.jpg`} alt={book.title} />        </div>
+        <div class="book-info">
+        <h2>{book.title}</h2>
+        <p>{book.status}</p>
+        <p>Author: {book.author}</p>
+        <p>Description: {book.note}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+    .container {
+        display: grid;
+        grid-template-columns: auto auto auto;
+        padding: 10px;
+        background-color: #f1f1f1;
+    }
+
+    .book {
+        background-color: white;
+        padding: 20px;
+        margin: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        display: flex;
+        flex-direction: vertical;
+        align-items: center;
+        gap: 10px;
+    }
+    .cover {
+    width: 110px;
+    aspect-ratio: 2 / 3; /* Locks standard book proportions */
+    object-fit: cover;   /* Crops cleanly instead of stretching */
+    background: var(--border);
+  }
+    
+</style>
