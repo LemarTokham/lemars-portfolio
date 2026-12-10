@@ -4,27 +4,42 @@ import BentoBox from '../components/BentoBox.astro';
 ---
 
 <BaseLayout title="Lemar Tokham">
-  <div class="home">
+  <div class="content">
+  <div class="header">
     <img src="/gifs/jjk-larp.gif" alt="Lemar Tokham" width="300" height="200"/>
     <p>CS student in Liverpool tinkering with microcontrollers, writing essays across economics and history, aswell as the occasional tree hugging sesh everynow and then.</p>
   </div>
-  <div class="content">
-    <BentoBox title="Recent Project" description="A button, when presse, will find my iPhone." image="/images/projects.png" />
-    <BentoBox title="Recent Essay" description="Understanding why countries remain poor" image="/images/writing.png" />
-    <BentoBox title="Recently Read" description="Greedy men with greedier pockets." image="/covers/dictatorland.jpg" />
 
+  <div class="container">
+    <BentoBox size={8} title="Recent Project" description="A button, when presse, will find my iPhone." image="/images/projects.png" />
+    <BentoBox size={4}title="Recent Essay" description="Understanding why countries remain poor" image="/images/writing.png" />
+    <BentoBox size={4} title="Recently Read" description="Greedy men with greedier pockets." image="/covers/dictatorland.jpg" />
+    <div class="game">[Game Placeholder]</div>
+  </div>
   </div>
 </BaseLayout>
 
 <style>
-  .home {
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .header {
     display: flex;
     flex-direction: vertical;
     gap: 20px;
   }
-  .content {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-  }
+  .container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 10px;
+}
+.game {
+  grid-column: span 8;
+  background-color: #78aea6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 </style>

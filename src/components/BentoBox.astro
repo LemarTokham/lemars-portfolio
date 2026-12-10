@@ -3,11 +3,12 @@ interface Props {
     title: string;
     description: string;
     image: string;
+    size: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 }
 
-const {title, description, image} = Astro.props;
+const {title, description, image, size} = Astro.props;
 ---
- <div class="bento">
+ <div class="bento" style={`grid-column: span ${size};`}>
     <h2>{title}</h2>
     <img class="image" src={image} alt={title} />
     <p>{description}</p>
