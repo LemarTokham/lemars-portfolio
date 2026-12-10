@@ -2,6 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Home">
-  <p>This is the Home page content.</p>
+<BaseLayout title="Lemar Tokham">
+  <div class="home">
+    <img src="/gifs/jjk-larp.gif" alt="Lemar Tokham" width="300" height="200" />
+    <p>CS student in Liverpool tinkering with microcontrollers, writing essays across economics and history, aswell as the occasional tree hugging sesh everynow and then.</p>
+  </div>
 </BaseLayout>
+
+<style>
+  .home {
+    display: flex;
+    flex-direction: vertical;
+    gap: 20px;
+  }
+</style>
