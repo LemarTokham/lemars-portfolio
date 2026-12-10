@@ -22,25 +22,25 @@ import {books} from '../data/books';
 </BaseLayout>
 
 <style>
-    .container {
-        display: grid;
-        grid-template-columns: auto auto auto;
-        padding: 10px;
-        background-color: #f1f1f1;
-    }
+  .container {
+    display: grid;
+    padding: 10px;
+    background-color: #f1f1f1;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 10px;
+  }
 
-    .book {
-        background-color: white;
-        padding: 20px;
-        margin: 10px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-        display: flex;
-        flex-direction: vertical;
-        align-items: center;
-        gap: 10px;
-    }
-    .cover {
+  .book {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    grid-column: span 4;
+  }
+  .cover {
     width: 110px;
     aspect-ratio: 2 / 3; /* Locks standard book proportions */
     object-fit: cover;   /* Crops cleanly instead of stretching */
